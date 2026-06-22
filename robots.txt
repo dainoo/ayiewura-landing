@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Disallow nothing — this is a marketing site
+Disallow:
+
+Sitemap: https://ayiewura.com/sitemap.xml
