@@ -112,4 +112,18 @@
       nlForm.reset();
     });
   }
+
+  // Pricing tabs
+  var pricingTabs = document.querySelectorAll('.pricing-tab');
+  var pricingPanels = document.querySelectorAll('.pricing-panel');
+  pricingTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var target = tab.getAttribute('data-tab');
+      pricingTabs.forEach(function (t) { t.classList.remove('active'); });
+      pricingPanels.forEach(function (p) { p.classList.remove('active'); });
+      tab.classList.add('active');
+      var panel = document.getElementById('panel-' + target);
+      if (panel) panel.classList.add('active');
+    });
+  });
 })();

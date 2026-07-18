@@ -1,0 +1,11 @@
+[phases.build]
+cmds = ["npm install", "npm run build"]
+
+[phases.install]
+cmds = ["npm install"]
+
+[start]
+cmd = "npx serve dist -l 3000"
+
+[variables]
+NODE_VERSION = "22.12.0"

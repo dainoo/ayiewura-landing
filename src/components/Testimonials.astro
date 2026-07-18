@@ -1,0 +1,36 @@
+---
+const testimonials = [
+  {
+    quote: '"Ayiewura replaced three spreadsheets and a WhatsApp group. Our reconciliations now take minutes."',
+    name: 'Kofi Annan',
+    role: 'President, Akan Welfare',
+  },
+  {
+    quote: '"The SMS notifications alone are worth it. Members get reminders automatically and contributions are up 30%."',
+    name: 'Akosua Nyarko',
+    role: 'Treasurer, Ga Family Union',
+  },
+  {
+    quote: '"Finally a tool built for how we actually run welfare in Ghana. Clean, fast, and just works."',
+    name: 'Yaw Mensah',
+    role: 'Chair, Volta Brotherhood',
+  },
+];
+---
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Loved by communities</span>
+      <h2>What association leaders say</h2>
+    </div>
+
+    <div class="testimonials">
+      {testimonials.map((t) => (
+        <figure class="t reveal">
+          <blockquote>{t.quote}</blockquote>
+          <figcaption><strong>{t.name}</strong><span>{t.role}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

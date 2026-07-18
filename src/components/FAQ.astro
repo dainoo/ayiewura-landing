@@ -1,0 +1,45 @@
+---
+const faqs = [
+  {
+    q: "Is my members' data secure?",
+    a: 'Yes. All data is encrypted in transit and at rest. Each organization\'s data is fully isolated from others.',
+  },
+  {
+    q: 'Can I export my data?',
+    a: 'Absolutely. You can export contributions, members and reports to Excel or PDF at any time.',
+  },
+  {
+    q: 'Do I have to subscribe to use Ayiewura?',
+    a: "No. You can pay per event with no commitment starting at ₵200, or subscribe monthly if you run funerals regularly. Either way, you're never charged a percentage of what's collected.",
+  },
+  {
+    q: 'Can I switch plans later?',
+    a: 'Yes. You can upgrade, downgrade or cancel at any time from your dashboard.',
+  },
+  {
+    q: "What happens if I go over my plan's SMS allowance?",
+    a: "Extra SMS beyond your plan's included quota are billed at ₵0.12 per message. You're never blocked from sending, and collectors are never blocked from recording a contribution.",
+  },
+  {
+    q: 'How do members pay?',
+    a: 'Administrators record contributions received via mobile money, bank transfer or cash. Member-facing payment links are on our roadmap.',
+  },
+];
+---
+<section class="section" id="faq">
+  <div class="container container-narrow">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+
+    <div class="faq">
+      {faqs.map((item) => (
+        <details class="reveal">
+          <summary>{item.q}<i>+</i></summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

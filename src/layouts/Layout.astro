@@ -1,0 +1,144 @@
+---
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Ayiewura — Funeral Contribution & Welfare Management Software',
+  description = 'Ayiewura is the all-in-one funeral contribution management platform for welfare associations, hometown unions and family groups. Track contributions, plan events, reconcile payments and notify members via SMS.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- Primary SEO -->
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="keywords" content="funeral contribution software, welfare association management, funeral fund management, hometown union software, member contributions tracking, association reconciliation, SMS notifications for welfare groups, Ayiewura" />
+  <meta name="author" content="Ayiewura" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow" />
+  <meta name="theme-color" content="#111111" />
+  <link rel="canonical" href="https://ayiewura.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ayiewura" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content="Track contributions, plan funerals, reconcile payments and notify members — built for welfare associations and hometown unions." />
+  <meta property="og:url" content="https://ayiewura.com/" />
+  <meta property="og:image" content="https://ayiewura.com/assets/images/ayiewura-logo.png" />
+  <meta property="og:image:alt" content="Ayiewura logo" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content="The all-in-one platform for welfare associations to manage funeral contributions, events and reconciliations." />
+  <meta name="twitter:image" content="https://ayiewura.com/assets/images/ayiewura-logo.png" />
+  <meta name="twitter:image:alt" content="Ayiewura logo" />
+
+  <!-- Icons & manifest -->
+  <link rel="icon" type="image/png" href="/assets/images/ayiewura-logo.png" />
+  <link rel="apple-touch-icon" href="/assets/images/ayiewura-logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" href="/assets/images/ayiewura-logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Structured data: Organization + SoftwareApplication + FAQ -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://ayiewura.com/#organization",
+        "name": "Ayiewura",
+        "url": "https://ayiewura.com/",
+        "logo": "https://ayiewura.com/assets/images/ayiewura-logo.png",
+        "description": "Funeral contribution and welfare management software for associations, hometown unions and family groups.",
+        "sameAs": [
+          "https://www.facebook.com/ayiewura",
+          "https://twitter.com/ayiewura",
+          "https://www.linkedin.com/company/ayiewura"
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "email": "hello@ayiewura.com",
+          "contactType": "customer support",
+          "availableLanguage": ["English"]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://ayiewura.com/#website",
+        "url": "https://ayiewura.com/",
+        "name": "Ayiewura",
+        "publisher": { "@id": "https://ayiewura.com/#organization" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Ayiewura",
+        "operatingSystem": "Web",
+        "applicationCategory": "BusinessApplication",
+        "description": "All-in-one platform for welfare associations to manage funeral contributions, events, reconciliations and member notifications.",
+        "url": "https://ayiewura.com/",
+        "offers": [
+          { "@type": "Offer", "name": "Standard Event", "price": "200", "priceCurrency": "GHS", "category": "pay-per-event" },
+          { "@type": "Offer", "name": "Large Event", "price": "450", "priceCurrency": "GHS", "category": "pay-per-event" },
+          { "@type": "Offer", "name": "Basic", "price": "200", "priceCurrency": "GHS", "category": "subscription" },
+          { "@type": "Offer", "name": "Professional", "price": "350", "priceCurrency": "GHS", "category": "subscription" },
+          { "@type": "Offer", "name": "Premium", "price": "700", "priceCurrency": "GHS", "category": "subscription" }
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "32"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Is my members' data secure?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. All data is encrypted in transit and at rest. Each organization's data is fully isolated from others." } },
+          { "@type": "Question", "name": "Can I export my data?", "acceptedAnswer": { "@type": "Answer", "text": "Absolutely. You can export contributions, members and reports to Excel or PDF at any time." } },
+          { "@type": "Question", "name": "Do I have to subscribe to use Ayiewura?", "acceptedAnswer": { "@type": "Answer", "text": "No. You can pay per event with no commitment starting at GHS 200, or subscribe monthly if you run funerals regularly. Either way, you're never charged a percentage of what's collected." } },
+          { "@type": "Question", "name": "Can I switch plans later?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can upgrade, downgrade or cancel at any time from your dashboard." } },
+          { "@type": "Question", "name": "What happens if I go over my plan's SMS allowance?", "acceptedAnswer": { "@type": "Answer", "text": "Extra SMS beyond your plan's included quota are billed at GHS 0.12 per message. You're never blocked from sending, and collectors are never blocked from recording a contribution." } },
+          { "@type": "Question", "name": "How do members pay?", "acceptedAnswer": { "@type": "Answer", "text": "Administrators record contributions received via mobile money, bank transfer or cash. Member-facing payment links are on our roadmap." } }
+        ]
+      }
+    ]
+  })} />
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <Nav />
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <Footer />
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    import '../scripts/main.js';
+  </script>
+</body>
+</html>

@@ -2,17 +2,25 @@
 
 Static marketing website for **Ayiewura**, a funeral contribution & welfare management platform.
 
-Built with plain HTML, CSS, and vanilla JavaScript — no build step, no frameworks.
+Built with **Astro 7** — component-based, zero-JS-by-default, static output.
 
 ## Structure
 
 ```
 ayiewura-landing/
-├── index.html          # Single-page landing
-├── css/styles.css      # All styles (CSS custom properties + responsive)
-├── js/script.js        # Nav, reveal, FAQ, forms, toast
-├── assets/images/      # Logos copied from the Angular app
-└── README.md
+├── src/
+│   ├── components/     # Section components (Nav, Hero, Features, Pricing, FAQ, etc.)
+│   ├── layouts/        # Layout.astro — HTML shell, SEO meta, structured data
+│   ├── pages/          # index.astro — composes all sections
+│   ├── styles/         # global.css — all styles (CSS custom properties + responsive)
+│   └── scripts/        # main.js — nav, scroll reveal, FAQ, forms, toast
+├── public/
+│   ├── assets/images/  # Logos copied from the Angular app
+│   ├── robots.txt
+│   ├── site.webmanifest
+│   └── sitemap.xml
+├── astro.config.mjs
+└── package.json
 ```
 
 ## Sections
@@ -22,29 +30,24 @@ ayiewura-landing/
 - Trust bar
 - 6 feature cards (Contributions, Events, Reconciliations, Reports, Notifications, Multi-org)
 - 3-step "How it works"
-- 3-tier pricing (Basic / Pro / Enterprise)
+- Pay-per-event + 3-tier subscription pricing
 - Testimonials
 - FAQ accordion
 - CTA banner
 - Contact form (opens user's mail client via `mailto:`)
 - Footer with newsletter signup and socials
 
-## Preview
-
-Just open `index.html` in a browser, or serve it locally:
+## Commands
 
 ```bash
-# Python 3
-python3 -m http.server 5173
-
-# or Node
-npx serve .
+npm run dev       # dev server at http://localhost:4321
+npm run build     # build to dist/
+npm run preview   # preview the built site
 ```
-
-Then visit http://localhost:5173
 
 ## Customization
 
-- Colors live in `:root` at the top of `css/styles.css`
-- All copy is hardcoded in `index.html` — edit in place
-- Contact email is set in `js/script.js` (`hello@ayiewura.com`) — change to your address
+- Colors live in `:root` at the top of `src/styles/global.css`
+- All copy is in the component files under `src/components/` — edit in place
+- Contact email is set in `src/scripts/main.js` (`hello@ayiewura.com`) — change to your address
+- SEO meta and structured data are in `src/layouts/Layout.astro`
