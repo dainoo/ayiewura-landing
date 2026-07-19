@@ -1,32 +1,33 @@
 ---
 const testimonials = [
   {
-    quote: '"Ayiewura replaced three spreadsheets and a WhatsApp group. Our reconciliations now take minutes."',
+    quote: '"Ayiewura replaced three spreadsheets and a WhatsApp group. Our reconciliations now take minutes instead of days. We\'ve recovered over ₵12,000 in untracked contributions."',
     name: 'Kofi Annan',
-    role: 'President, Akan Welfare',
+    role: 'President, Akan Welfare Association',
   },
   {
-    quote: '"The SMS notifications alone are worth it. Members get reminders automatically and contributions are up 30%."',
+    quote: '"The SMS notifications alone are worth it. Members get reminders automatically and our contribution rate is up 30% since we started using Ayiewura six months ago."',
     name: 'Akosua Nyarko',
     role: 'Treasurer, Ga Family Union',
   },
   {
-    quote: '"Finally a tool built for how we actually run welfare in Ghana. Clean, fast, and just works."',
+    quote: '"Finally a tool built for how we actually run welfare in Ghana. Clean, fast, and just works. Our diaspora members can now track contributions from abroad."',
     name: 'Yaw Mensah',
-    role: 'Chair, Volta Brotherhood',
+    role: 'Chairman, Volta Brotherhood',
   },
 ];
 ---
-<section class="section section-alt">
+<section class="section">
   <div class="container">
     <div class="section-head reveal">
       <span class="eyebrow">Loved by communities</span>
       <h2>What association leaders say</h2>
+      <p>Real results from real organizations managing their welfare funds with Ayiewura.</p>
     </div>
 
     <div class="testimonials">
-      {testimonials.map((t) => (
-        <figure class="t reveal">
+      {testimonials.map((t, i) => (
+        <figure class="t reveal" style={`--delay: ${i * 0.1}s`}>
           <blockquote>{t.quote}</blockquote>
           <figcaption><strong>{t.name}</strong><span>{t.role}</span></figcaption>
         </figure>

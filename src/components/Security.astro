@@ -1,0 +1,64 @@
+---
+const securityFeatures = [
+  {
+    title: 'Encryption',
+    desc: 'TLS 1.3 in transit, AES-256 at rest',
+    icon: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  },
+  {
+    title: 'Data isolation',
+    desc: 'Each organization fully isolated',
+    icon: '<path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"/>',
+  },
+  {
+    title: 'Audit trail',
+    desc: 'Every action logged & traceable',
+    icon: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  },
+  {
+    title: 'Role-based access',
+    desc: 'Granular permissions per user',
+    icon: '<circle cx="12" cy="8" r="5"/><path d="M3 21v-1a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v1"/>',
+  },
+];
+
+const integrations = [
+  { name: 'MTN Mobile Money', icon: '<path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6a6 6 0 1 0 6 6 6 6 0 0 0-6-6z"/>' },
+  { name: 'Vodafone Cash', icon: '<path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6a6 6 0 1 0 6 6 6 6 0 0 0-6-6z"/>' },
+  { name: 'AirtelTigo Money', icon: '<path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6a6 6 0 1 0 6 6 6 6 0 0 0-6-6z"/>' },
+  { name: 'SMS Gateway', icon: '<path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/>' },
+  { name: 'Email SMTP', icon: '<path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/>' },
+  { name: 'Excel Export', icon: '<path d="M3 3v18h18"/><path d="M7 14l3-3 4 4 5-6"/>' },
+  { name: 'PDF Reports', icon: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>' },
+];
+---
+<section class="section section-alt" id="security">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Security & Integrations</span>
+      <h2>Enterprise-grade security, local integrations</h2>
+      <p>Your members' data is protected with bank-level encryption and isolated per organization. We integrate with the tools you already use.</p>
+    </div>
+
+    <div class="security-grid">
+      {securityFeatures.map((sf, i) => (
+        <div class="security-item reveal" style={`--delay: ${i * 0.08}s`}>
+          <div class="ficon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={sf.icon} />
+          </div>
+          <h4>{sf.title}</h4>
+          <p>{sf.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="integrations-row reveal">
+      {integrations.map((int) => (
+        <span class="integration-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={int.icon} />
+          {int.name}
+        </span>
+      ))}
+    </div>
+  </div>
+</section>

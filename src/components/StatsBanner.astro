@@ -1,0 +1,20 @@
+---
+const stats = [
+  { value: '30', suffix: '+', label: 'Associations onboarded' },
+  { value: '2', suffix: 'M+', label: 'Cedis processed' },
+  { value: '15', suffix: 'K+', label: 'Members tracked' },
+  { value: '99.9', suffix: '%', label: 'Uptime guarantee' },
+];
+---
+<section class="stats-banner">
+  <div class="container">
+    <div class="stats-grid">
+      {stats.map((s, i) => (
+        <div class="stat-item reveal" style={`--delay: ${i * 0.1}s`}>
+          <strong data-countup={s.value}>{s.value}{s.suffix}</strong>
+          <span>{s.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

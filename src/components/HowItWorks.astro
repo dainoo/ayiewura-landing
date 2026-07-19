@@ -1,8 +1,8 @@
 ---
 const steps = [
-  { num: '01', title: 'Register your organization', desc: 'Sign up, set up your association profile and invite your executives.' },
-  { num: '02', title: 'Choose a package', desc: 'Pick the tier that matches your size — upgrade or downgrade anytime.' },
-  { num: '03', title: 'Start collecting', desc: 'Add members, log contributions, and watch your reports come to life.' },
+  { num: '1', title: 'Register your organization', desc: 'Sign up in minutes, set up your association profile and invite your executives with role-based access.' },
+  { num: '2', title: 'Choose a package', desc: 'Pick the tier that matches your size — pay per event or subscribe monthly. Upgrade or downgrade anytime.' },
+  { num: '3', title: 'Start collecting', desc: 'Add members, log contributions via mobile money or cash, and watch your reports come to life in real-time.' },
 ];
 ---
 <section class="section section-alt" id="how">
@@ -10,12 +10,13 @@ const steps = [
     <div class="section-head reveal">
       <span class="eyebrow">How it works</span>
       <h2>Up and running in three simple steps</h2>
+      <p>No technical setup required. Your association can start collecting contributions today.</p>
     </div>
 
     <div class="steps">
-      {steps.map((s) => (
-        <div class="step reveal">
-          <div class="step-num">{s.num}</div>
+      {steps.map((s, i) => (
+        <div class="step reveal" style={`--delay: ${i * 0.12}s`}>
+          <div class="step-circle">{s.num}</div>
           <h3>{s.title}</h3>
           <p>{s.desc}</p>
         </div>

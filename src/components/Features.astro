@@ -2,8 +2,9 @@
 const features = [
   {
     title: 'Contributions tracking',
-    desc: 'Record member contributions, dues and one-off donations with full audit history and receipt generation.',
+    desc: 'Record member contributions, dues and one-off donations with full audit history and instant receipt generation. Every cedi accounted for, every transaction traceable.',
     icon: '<path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+    large: true,
   },
   {
     title: 'Events & funerals',
@@ -17,13 +18,14 @@ const features = [
   },
   {
     title: 'Reports & analytics',
-    desc: 'Beautiful dashboards and exports that surface trends, top contributors, and outstanding balances.',
+    desc: 'Beautiful dashboards and exports that surface trends, top contributors, and outstanding balances at a glance.',
     icon: '<path d="M3 3v18h18"/><path d="M7 14l3-3 4 4 5-6"/>',
   },
   {
     title: 'SMS & email notifications',
-    desc: 'Automatically notify members of contributions, events and reminders via SMS and email.',
+    desc: 'Automatically notify members of contributions due, events and reminders via SMS and email — no more chasing.',
     icon: '<path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/>',
+    large: true,
   },
   {
     title: 'Multi-organization',
@@ -37,12 +39,12 @@ const features = [
     <div class="section-head reveal">
       <span class="eyebrow">Features</span>
       <h2>Everything you need to run your association</h2>
-      <p>From the first contribution to the final reconciliation, Ayiewura handles the workflow end-to-end.</p>
+      <p>From the first contribution to the final reconciliation — Ayiewura handles the entire workflow end-to-end.</p>
     </div>
 
     <div class="feature-grid">
-      {features.map((f) => (
-        <article class="feature reveal">
+      {features.map((f, i) => (
+        <article class={`feature reveal${f.large ? ' feature-large' : ''}`} style={`--delay: ${i * 0.08}s`}>
           <div class="ficon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={f.icon} />
           </div>

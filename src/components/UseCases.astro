@@ -1,0 +1,66 @@
+---
+const useCases = [
+  {
+    title: 'Welfare associations',
+    desc: 'Manage monthly dues, welfare contributions and event funds with full transparency.',
+    icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    points: ['Monthly dues tracking', 'Welfare fund disbursement', 'Member statements'],
+  },
+  {
+    title: 'Hometown unions',
+    desc: 'Coordinate contributions across diaspora and local members for funerals and development projects.',
+    icon: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    points: ['Diaspora contributions', 'Project fund tracking', 'Multi-currency support'],
+  },
+  {
+    title: 'Funeral homes',
+    desc: 'Streamline collection at funerals with multiple collectors and real-time reconciliation.',
+    icon: '<path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/>',
+    points: ['Multiple collectors', 'Real-time reconciliation', 'Printable receipts'],
+  },
+  {
+    title: 'Church groups',
+    desc: 'Track tithes, offerings and special contributions with role-based access for finance teams.',
+    icon: '<path d="M10 2v8L3 14v8h18v-8l-7-4V2"/><path d="M10 2h4"/>',
+    points: ['Tithe & offering tracking', 'Finance team access', 'Annual reports'],
+  },
+  {
+    title: 'Family associations',
+    desc: 'Keep extended family contributions organized with simple tools for reunions and emergencies.',
+    icon: '<path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/>',
+    points: ['Reunion fund management', 'Emergency contribution drives', 'Simple member directory'],
+  },
+  {
+    title: 'Professional bodies',
+    desc: 'Manage professional association dues, event fees and welfare funds with full audit trails.',
+    icon: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    points: ['Membership dues', 'Event fee collection', 'Audit trail & exports'],
+  },
+];
+---
+<section class="section" id="usecases">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Use cases</span>
+      <h2>Built for every type of association</h2>
+      <p>Whether you're managing a small family welfare fund or a large professional body, Ayiewura adapts to how you work.</p>
+    </div>
+
+    <div class="usecase-grid">
+      {useCases.map((uc, i) => (
+        <div class="usecase reveal" style={`--delay: ${i * 0.08}s`}>
+          <div class="ficon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={uc.icon} />
+          </div>
+          <h3>{uc.title}</h3>
+          <p>{uc.desc}</p>
+          <ul>
+            {uc.points.map((p) => (
+              <li>{p}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

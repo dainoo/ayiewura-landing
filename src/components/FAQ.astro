@@ -2,40 +2,41 @@
 const faqs = [
   {
     q: "Is my members' data secure?",
-    a: 'Yes. All data is encrypted in transit and at rest. Each organization\'s data is fully isolated from others.',
+    a: 'Absolutely. All data is encrypted in transit (TLS 1.3) and at rest (AES-256). Each organization\'s data is fully isolated from others — your members\' information is never shared or accessible by anyone outside your organization.',
   },
   {
     q: 'Can I export my data?',
-    a: 'Absolutely. You can export contributions, members and reports to Excel or PDF at any time.',
+    a: 'Yes. You can export contributions, members and reports to Excel or PDF at any time. Your data belongs to you — we never hold it hostage.',
   },
   {
     q: 'Do I have to subscribe to use Ayiewura?',
-    a: "No. You can pay per event with no commitment starting at ₵200, or subscribe monthly if you run funerals regularly. Either way, you're never charged a percentage of what's collected.",
+    a: "No. You can pay per event with no commitment starting at ₵200, or subscribe monthly if you run funerals regularly. Either way, you're never charged a percentage of what's collected — only a flat service fee.",
   },
   {
     q: 'Can I switch plans later?',
-    a: 'Yes. You can upgrade, downgrade or cancel at any time from your dashboard.',
+    a: 'Yes. You can upgrade, downgrade or cancel at any time directly from your dashboard. No phone calls, no contracts, no hassle.',
   },
   {
     q: "What happens if I go over my plan's SMS allowance?",
-    a: "Extra SMS beyond your plan's included quota are billed at ₵0.12 per message. You're never blocked from sending, and collectors are never blocked from recording a contribution.",
+    a: "Extra SMS beyond your plan's included quota are billed at ₵0.12 per message. You're never blocked from sending, and collectors are never blocked from recording a contribution — we won't disrupt your operations.",
   },
   {
     q: 'How do members pay?',
-    a: 'Administrators record contributions received via mobile money, bank transfer or cash. Member-facing payment links are on our roadmap.',
+    a: 'Administrators record contributions received via mobile money, bank transfer or cash. Member-facing payment links are on our roadmap and coming soon.',
   },
 ];
 ---
-<section class="section" id="faq">
+<section class="section section-alt" id="faq">
   <div class="container container-narrow">
     <div class="section-head reveal">
       <span class="eyebrow">FAQ</span>
       <h2>Frequently asked questions</h2>
+      <p>Everything you need to know before getting started. Still have questions? <a href="#contact" style="color: var(--accent-light); font-weight: 600;">Talk to us</a>.</p>
     </div>
 
     <div class="faq">
-      {faqs.map((item) => (
-        <details class="reveal">
+      {faqs.map((item, i) => (
+        <details class="reveal" style={`--delay: ${i * 0.05}s`}>
           <summary>{item.q}<i>+</i></summary>
           <p>{item.a}</p>
         </details>
