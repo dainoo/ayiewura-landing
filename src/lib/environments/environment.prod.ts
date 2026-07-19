@@ -6,7 +6,7 @@ export const environment = {
   auth_url: 'https://ayiewuraservices.ctrloption.com/api/auth',
   url: 'https://ayiewuraservices.ctrloption.com/api/v1',
   api_url: 'https://ayiewuraservices.ctrloption.com/api',
-  admin_app_url: 'https://ayiewuraadmin.ctrloption.com',   // Angular admin frontend (prod) — see ayiewuraservices WebConfig CORS origins
+  admin_app_url: 'https://ayiewura.ctrloption.com',   // Angular frontend (prod) — sign-in destination
   sourceCode: 'ayiewura_WEB',
   api_key: 'ayiewura_secret_key_2024',
   timeout: 30000,
