@@ -108,29 +108,6 @@
     showToast._t = setTimeout(function () { toast.classList.remove('show'); }, 3200);
   }
 
-  // Contact form -> mailto
-  var contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var fd = new FormData(contactForm);
-      var name = (fd.get('name') || '').toString().trim();
-      var email = (fd.get('email') || '').toString().trim();
-      var org = (fd.get('org') || '').toString().trim();
-      var message = (fd.get('message') || '').toString().trim();
-      var subject = encodeURIComponent('Ayiewura inquiry from ' + (name || 'website'));
-      var body = encodeURIComponent(
-        'Name: ' + name + '\n' +
-        'Email: ' + email + '\n' +
-        'Organization: ' + org + '\n\n' +
-        message
-      );
-      window.location.href = 'mailto:hello@ayiewura.com?subject=' + subject + '&body=' + body;
-      showToast('Opening your email app…');
-      contactForm.reset();
-    });
-  }
-
   // Newsletter form
   var nlForm = document.getElementById('newsletterForm');
   var nlMsg = document.getElementById('newsletterMsg');
