@@ -11,9 +11,16 @@
 
   // Sticky nav shadow
   var nav = document.getElementById('nav');
+  var backToTop = document.getElementById('backToTop');
   var onScroll = function () {
     if (window.scrollY > 8) nav.classList.add('scrolled');
     else nav.classList.remove('scrolled');
+
+    // Back to top visibility
+    if (backToTop) {
+      if (window.scrollY > 400) backToTop.classList.add('show');
+      else backToTop.classList.remove('show');
+    }
 
     // Active nav link based on scroll position
     var sections = document.querySelectorAll('section[id]');
@@ -70,58 +77,6 @@
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Count-up animation for stats
-  var countupEls = document.querySelectorAll('[data-countup]');
-  if ('IntersectionObserver' in window && countupEls.length) {
-    var countIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var el = e.target;
-        var target = parseFloat(el.getAttribute('data-countup') || '0');
-        var suffix = el.textContent.replace(/[0-9.]/g, '');
-        var start = 0;
-        var duration = 1600;
-        var startTime = null;
-        function step(ts) {
-          if (!startTime) startTime = ts;
-          var progress = Math.min((ts - startTime) / duration, 1);
-          var eased = 1 - Math.pow(1 - progress, 3);
-          var current = start + (target - start) * eased;
-          el.textContent = (target % 1 !== 0 ? current.toFixed(1) : Math.floor(current)) + suffix;
-          if (progress < 1) requestAnimationFrame(step);
-          else el.textContent = target + suffix;
-        }
-        requestAnimationFrame(step);
-        countIo.unobserve(el);
-      });
-    }, { threshold: 0.5 });
-    countupEls.forEach(function (el) { countIo.observe(el); });
-  }
-
-  // Toast helper
-  var toast = document.getElementById('toast');
-  function showToast(msg) {
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(function () { toast.classList.remove('show'); }, 3200);
-  }
-
-  // Newsletter form
-  var nlForm = document.getElementById('newsletterForm');
-  var nlMsg = document.getElementById('newsletterMsg');
-  if (nlForm) {
-    nlForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var email = nlForm.querySelector('input[type="email"]').value.trim();
-      if (!email) return;
-      if (nlMsg) nlMsg.textContent = 'Thanks! You\'re on the list.';
-      showToast('Subscribed — welcome aboard!');
-      nlForm.reset();
-    });
-  }
-
   // Pricing tabs
   var pricingTabs = document.querySelectorAll('.pricing-tab');
   var pricingPanels = document.querySelectorAll('.pricing-panel');
@@ -135,4 +90,11 @@
       if (panel) panel.classList.add('active');
     });
   });
+
+  // Back to top
+  if (backToTop) {
+    backToTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 })();
